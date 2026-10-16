@@ -1,0 +1,23 @@
+.info-tooltip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 36px;
+  box-sizing: border-box;
+}
+
+.info-tooltip__icon {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 32px;
+}
+
+.info-tooltip__title {
+  max-width: 358px;
+  margin: 0;
+  color: #000;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 29px;
+}
