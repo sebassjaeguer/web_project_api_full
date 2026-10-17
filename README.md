@@ -44,6 +44,8 @@ y tarjetas de lugares.
 - Nginx
 - PM2
 - MongoDB Atlas
+- HTTPS
+- Let's Encrypt (certificados SSL)
 
 ## Estructura del proyecto
 
@@ -52,7 +54,9 @@ y tarjetas de lugares.
 
 ## Aplicación publicada
 
-http://35.208.212.231
+Frontend: https://around-tripleten.duckdns.org
+
+Backend (API REST): https://around-tripleten-api.duckdns.org
 
 ## Instalación local
 
