@@ -1,7 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-const { errors } = require('celebrate');
+
 
 require('dotenv').config();
 
@@ -54,7 +54,6 @@ app.use((req, res, next) => {
   next(new NotFoundError('Recurso solicitado no encontrado'));
 });
 
-app.use(errors());
 
 app.use(errorLogger);
 

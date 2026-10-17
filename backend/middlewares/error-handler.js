@@ -1,3 +1,5 @@
+const { isCelebrateError } = require('celebrate');
+
 module.exports = (err, req, res, next) => {
   if (res.headersSent) {
     return next(err);
@@ -5,6 +7,11 @@ module.exports = (err, req, res, next) => {
 
   let { statusCode } = err;
   let { message } = err;
+
+  if (isCelebrateError(err)) {
+    statusCode = 400;
+    message = 'Datos inválidos';
+  }
 
   if (err.name === 'ValidationError' || err.name === 'CastError') {
     statusCode = 400;
