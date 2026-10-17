@@ -17,9 +17,8 @@ export default function App() {
   const [currentUser, setCurrentUser] = useState({});
   const [cards, setCards] = useState([]);
   const [popup, setPopup] = useState(null);
-  const [loggedIn, setLoggedIn] = useState(
-  () => Boolean(localStorage.getItem('jwt'))
-);
+ const [loggedIn, setLoggedIn] = useState(false);
+const [isCheckingToken, setIsCheckingToken] = useState(true);
 const [loginError, setLoginError] = useState('');
   const [infoTooltip, setInfoTooltip] = useState({
   isOpen: false,
@@ -44,6 +43,7 @@ useEffect(() => {
   const token = localStorage.getItem('jwt');
 
   if (!token) {
+    setIsCheckingToken(false);
     return;
   }
 
@@ -55,6 +55,9 @@ useEffect(() => {
     .catch(() => {
       localStorage.removeItem('jwt');
       setLoggedIn(false);
+    })
+    .finally(() => {
+      setIsCheckingToken(false);
     });
 }, []);
 
@@ -191,6 +194,9 @@ async function handleCardDelete(card) {
     navigate('/signin');
   }
 };
+if (isCheckingToken) {
+  return null;
+}
 
 return (
     <>

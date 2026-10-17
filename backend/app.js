@@ -41,6 +41,11 @@ app.post('/signin', validateSignin, login);
 app.post('/signup', validateSignup, createUser);
 
 app.use(auth);
+app.get('/crash-test', () => {
+  setTimeout(() => {
+    throw new Error('Server crash test');
+  }, 0);
+});
 
 app.use(usersRouter);
 app.use(cardsRouter);
@@ -49,9 +54,9 @@ app.use((req, res, next) => {
   next(new NotFoundError('Recurso solicitado no encontrado'));
 });
 
-app.use(errorLogger);
-
 app.use(errors());
+
+app.use(errorLogger);
 
 app.use(errorHandler);
 
