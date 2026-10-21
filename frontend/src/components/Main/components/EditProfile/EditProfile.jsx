@@ -81,14 +81,11 @@ export default function EditProfile() {
       />
 
       <span className="description-input-error popup__input-error" />
-      
-      {errorMessage && (
-  <span
-    className="popup__input-error popup__input-error_visible"
-    role="alert"
-  >
+
+     {errorMessage && (
+  <p className="popup__form-error" role="alert">
     {errorMessage}
-  </span>
+  </p>
 )}
 
       <button
