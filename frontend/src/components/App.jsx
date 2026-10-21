@@ -18,7 +18,9 @@ export default function App() {
   const [cards, setCards] = useState([]);
   const [popup, setPopup] = useState(null);
  const [loggedIn, setLoggedIn] = useState(false);
-const [isCheckingToken, setIsCheckingToken] = useState(true);
+const [isCheckingToken, setIsCheckingToken] = useState(
+  () => Boolean(localStorage.getItem('jwt'))
+);
 const [loginError, setLoginError] = useState('');
   const [infoTooltip, setInfoTooltip] = useState({
   isOpen: false,
@@ -43,9 +45,8 @@ useEffect(() => {
   const token = localStorage.getItem('jwt');
 
   if (!token) {
-    setIsCheckingToken(false);
-    return;
-  }
+  return;
+}
 
   checkToken(token)
     .then((user) => {
@@ -153,25 +154,24 @@ async function handleCardDelete(card) {
     .catch((error) => console.error(error));
 }
 
-  function handleUpdateUser(data) {
-    api
-      .updateUserInfo(data)
-      .then((newData) => {
-        setCurrentUser(newData);
-        handleClosePopup();
-      })
-      .catch((error) => console.error(error));
-  }
 
-  function handleUpdateAvatar(data) {
-    api
-      .updateAvatar(data.avatar)
-      .then((newData) => {
-        setCurrentUser(newData);
-        handleClosePopup();
-      })
-      .catch((error) => console.error(error));
-  }
+
+  function handleUpdateUser(data) {
+  return api.updateUserInfo(data)
+    .then((newData) => {
+      setCurrentUser(newData);
+      handleClosePopup();
+    });
+}
+function handleUpdateAvatar(data) {
+  api
+    .updateAvatar(data.avatar)
+    .then((newData) => {
+      setCurrentUser(newData);
+      handleClosePopup();
+    })
+    .catch((error) => console.error(error));
+}
 
   function handleAddPlaceSubmit(data) {
     api

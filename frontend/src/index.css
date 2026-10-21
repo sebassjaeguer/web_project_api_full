@@ -10,3 +10,9 @@
 @import url("./blocks/popup.css");
 @import url("./blocks/auth.css");
 @import url("./blocks/info-tooltip.css");
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #000;
+}
